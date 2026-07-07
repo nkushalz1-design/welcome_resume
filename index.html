@@ -1,62 +1,1218 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Kushal Portfolio</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kushal N | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-body{font-family:Arial,sans-serif;background:#f8f9fa;margin:0}.container{max-width:1000px;margin:auto;padding:30px}
-.header{text-align:center}.name{font-size:48px;font-weight:bold}.bio{color:#555;max-width:700px;margin:auto}
-.contact a{display:inline-block;margin:8px;padding:10px 16px;background:#dbeafe;border-radius:30px;text-decoration:none}
-.section{margin-top:40px}.card{background:#fff;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:15px}
-.badge{display:inline-block;background:#eef;padding:8px 12px;border-radius:20px;margin:4px}
-</style></head><body><div class="container">
-<div class="header">
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#F8F9FA;
+color:#1E293B;
+overflow-x:hidden;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:40px 20px;
+}
+
+/*======================
+Animations
+=======================*/
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(-20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes slideUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.animate-fade{
+animation:fadeIn .8s ease;
+}
+
+.animate-up{
+animation:slideUp .8s ease;
+animation-fill-mode:both;
+}
+
+/*======================
+Header
+=======================*/
+
+.header{
+text-align:center;
+margin-bottom:70px;
+}
+
+.name{
+font-size:55px;
+font-weight:800;
+margin-bottom:15px;
+color:#0F172A;
+}
+
+.bio{
+max-width:760px;
+margin:auto;
+line-height:1.8;
+font-size:18px;
+color:#64748B;
+margin-bottom:35px;
+}
+
+.contact-buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
+.contact-btn{
+
+display:flex;
+align-items:center;
+gap:8px;
+
+padding:12px 22px;
+
+background:#DBEAFE;
+
+color:#1E40AF;
+
+text-decoration:none;
+
+border-radius:50px;
+
+font-weight:600;
+
+transition:.3s;
+}
+
+.contact-btn:hover{
+
+background:#2563EB;
+
+color:white;
+
+transform:translateY(-4px);
+
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.location{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:8px;
+
+color:#64748B;
+
+}
+
+/*==================
+Section
+===================*/
+
+.section{
+
+margin-bottom:70px;
+
+}
+
+.section-header{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+margin-bottom:30px;
+
+}
+
+.icon-box{
+
+width:50px;
+
+height:50px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+border-radius:15px;
+
+background:#E0E7FF;
+
+}
+
+.icon{
+
+width:24px;
+
+height:24px;
+
+color:#4F46E5;
+
+}
+
+.section-title{
+
+font-size:26px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+}
+
+/*==================
+Timeline
+===================*/
+
+.timeline{
+
+border-left:3px solid #CBD5E1;
+
+padding-left:35px;
+
+}
+
+.timeline-item{
+
+position:relative;
+
+margin-bottom:35px;
+
+}
+
+.timeline-dot{
+
+position:absolute;
+
+left:-45px;
+
+top:4px;
+
+width:18px;
+
+height:18px;
+
+background:#1E293B;
+
+border:4px solid white;
+
+border-radius:50%;
+
+}
+
+.edu-title{
+
+font-size:22px;
+
+font-weight:700;
+
+margin-bottom:8px;
+
+}
+
+.edu-school{
+
+color:#64748B;
+
+margin-bottom:5px;
+
+}
+
+.edu-details{
+
+color:#2563EB;
+
+font-weight:600;
+
+}
+
+/*===================
+Skill Badge
+====================*/
+
+.skills-group{
+
+margin-bottom:30px;
+
+}
+
+.skills-subtitle{
+
+font-size:20px;
+
+font-weight:600;
+
+margin-bottom:15px;
+
+}
+
+.skill-badges{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:10px;
+
+}
+
+.skill-badge{
+
+padding:10px 18px;
+
+background:#F1F5F9;
+
+border-radius:30px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.skill-badge:hover{
+
+background:#DBEAFE;
+
+transform:translateY(-3px);
+
+}
+
+/*==================
+Language Cards
+===================*/
+
+.lang-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+}
+
+.lang-card{
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+transition:.3s;
+
+border:2px solid transparent;
+
+}
+
+.lang-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+
+}
+
+.lang-icon{
+
+width:65px;
+
+height:65px;
+
+margin:auto;
+
+border-radius:15px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:22px;
+
+font-weight:bold;
+
+margin-bottom:15px;
+
+}
+
+.lang-name{
+
+font-size:20px;
+
+font-weight:700;
+
+}
+
+/*====================
+Card
+=====================*/
+
+.card{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:0 5px 18px rgba(0,0,0,.07);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+}
+
+ul{
+
+margin-left:20px;
+
+margin-top:10px;
+
+line-height:2;
+
+color:#64748B;
+
+}
+
+@media(max-width:768px){
+
+.name{
+
+font-size:40px;
+
+}
+
+.bio{
+
+font-size:16px;
+
+}
+
+.section-title{
+
+font-size:22px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header animate-fade">
+
 <h1 class="name">Kushal N</h1>
-<p class="bio">Enthusiastic BCA student with interest in Software Development, AI/ML, and Cybersecurity.</p>
-<div class="contact">
-<a href="mailto:nkushal231@gmail.com">Email</a>
-<a href="tel:+916361169506">Call</a>
-<a href="https://www.linkedin.com/in/kushal-n-7121351ba/" target="_blank">LinkedIn</a>
-<a href="https://github.com/nkushalz1-design" target="_blank">GitHub</a>
-</div></div>
 
-<div class="section"><h2>Education</h2>
-<div class="card"><b>BCA</b><br>Indus Valley Degree College<br>Expected 2026</div>
-<div class="card"><b>PUC (EBACs)</b><br>Vidyavana PU College - June 2023</div>
-<div class="card"><b>SSLC</b><br>Bloomers School - July 2021</div>
+<p class="bio">
+
+Enthusiastic BCA student with a strong interest in Software Development, Artificial Intelligence, Machine Learning, and Cybersecurity. Passionate about building real-world projects and continuously learning new technologies while contributing to innovative software solutions.
+
+</p>
+
+<div class="contact-buttons">
+
+<a class="contact-btn" href="mailto:nkushal231@gmail.com">
+📧 Email
+</a>
+
+<a class="contact-btn" href="tel:+916361169506">
+📱 Call
+</a>
+
+<a class="contact-btn" target="_blank" href="https://www.linkedin.com/in/kushal-n-7121351ba/">
+LinkedIn
+</a>
+
+<a class="contact-btn" target="_blank" href="https://github.com/nkushalz1-design">
+GitHub
+</a>
+
 </div>
 
-<div class="section"><h2>Technical Skills</h2>
-<span class="badge">MS Excel</span><span class="badge">Data Entry</span><span class="badge">Basic AI Tools</span><span class="badge">UI/UX</span><span class="badge">Communication</span>
+<div class="location">
+
+📍 Whitefield, Bangalore
+
 </div>
 
-<div class="section"><h2>Programming Languages</h2>
-<div class="card">Python</div><div class="card">HTML</div><div class="card">CSS</div><div class="card">JavaScript</div>
 </div>
-<div class="section"><h2>Internship Experience</h2>
-<div class="card">
-<b>Software Development & AI/ML Intern</b><br>
-IMDTA Infotech Pvt Ltd<br>
-16 Jan 2026 – 16 Feb 2026
-<ul>
-<li>Worked on AI/ML and software development tasks.</li>
-<li>Developed AI chatbot.</li>
-<li>Built real-time chat application.</li>
-<li>Worked with Python APIs.</li>
-<li>Learned ML concepts.</li>
-</ul>
-</div></div>
+<!-- =========================
+EDUCATION
+========================= -->
 
-<div class="section"><h2>Certifications</h2>
-<div class="card">AI & Way Forward (12 Mar 2025)</div>
-<div class="card">Soft Skills & Employability Skills (04 Dec 2025)</div>
-<div class="card">Software Development & AI/ML Internship - IMDTA</div>
-<div class="card">Workplace Ready: Life & Employability Training (22 Jul 2025)</div>
+<div class="section animate-up">
+
+    <div class="section-header">
+
+        <div class="icon-box">
+
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+
+        </div>
+
+        <h2 class="section-title">EDUCATION</h2>
+
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <h3 class="edu-title">
+                Bachelor of Computer Applications (BCA)
+            </h3>
+
+            <p class="edu-school">
+                Indus Valley Degree College, Bangalore
+            </p>
+
+            <p class="edu-details">
+                Expected Graduation : 2026
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <h3 class="edu-title">
+                PUC (EBACs)
+            </h3>
+
+            <p class="edu-school">
+                Vidyavana PU College, Bangalore
+            </p>
+
+            <p class="edu-details">
+                June 2023
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <h3 class="edu-title">
+                SSLC (10th)
+            </h3>
+
+            <p class="edu-school">
+                Bloomers School, Bangalore
+            </p>
+
+            <p class="edu-details">
+                July 2021
+            </p>
+
+        </div>
+
+    </div>
+
 </div>
 
-<div class="section"><h2>Interests</h2>
-<div class="card">Theater • Environmental Conservation • Art • Hiking • Travel</div>
+
+
+
+
+<!-- =========================
+TECHNICAL SKILLS
+========================= -->
+
+<div class="section animate-up">
+
+    <div class="section-header">
+
+        <div class="icon-box">
+
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+
+            </svg>
+
+        </div>
+
+        <h2 class="section-title">
+            TECHNICAL SKILLS
+        </h2>
+
+    </div>
+
+
+    <div class="skills-group">
+
+        <div class="skill-badges">
+
+            <span class="skill-badge">Python</span>
+
+            <span class="skill-badge">HTML</span>
+
+            <span class="skill-badge">CSS</span>
+
+            <span class="skill-badge">JavaScript</span>
+
+            <span class="skill-badge">MS Excel</span>
+
+            <span class="skill-badge">Data Entry</span>
+
+            <span class="skill-badge">Basic AI Tools</span>
+
+            <span class="skill-badge">UI/UX (Beginner)</span>
+
+            <span class="skill-badge">Communication</span>
+
+            <span class="skill-badge">Interpersonal Skills</span>
+
+            <span class="skill-badge">Problem Solving</span>
+
+            <span class="skill-badge">Teamwork</span>
+
+        </div>
+
+    </div>
+
 </div>
 
-<div class="section"><h2>Languages</h2>
-<div class="card">Kannada (Native)<br>English (Fluent)</div>
+
+
+
+
+
+<!-- =========================
+PROGRAMMING LANGUAGES
+========================= -->
+
+<div class="section animate-up">
+
+    <div class="section-header">
+
+        <div class="icon-box">
+
+            <svg class="icon" viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2">
+
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+
+            </svg>
+
+        </div>
+
+        <h2 class="section-title">
+            PROGRAMMING LANGUAGES
+        </h2>
+
+    </div>
+
+
+    <div class="lang-grid">
+
+
+        <div class="lang-card"
+        style="background:#FEF3C7;border-color:#FCD34D;">
+
+            <div class="lang-icon"
+            style="background:#FCD34D;color:#92400E;">
+
+                PY
+
+            </div>
+
+            <div class="lang-name">
+
+                Python
+
+            </div>
+
+        </div>
+
+
+        <div class="lang-card"
+        style="background:#FED7AA;border-color:#FB923C;">
+
+            <div class="lang-icon"
+            style="background:#FB923C;color:white;">
+
+                H
+
+            </div>
+
+            <div class="lang-name">
+
+                HTML
+
+            </div>
+
+        </div>
+
+
+        <div class="lang-card"
+        style="background:#DBEAFE;border-color:#60A5FA;">
+
+            <div class="lang-icon"
+            style="background:#60A5FA;color:white;">
+
+                CSS
+
+            </div>
+
+            <div class="lang-name">
+
+                CSS
+
+            </div>
+
+        </div>
+
+
+        <div class="lang-card"
+        style="background:#FCE7F3;border-color:#EC4899;">
+
+            <div class="lang-icon"
+            style="background:#EC4899;color:white;">
+
+                JS
+
+            </div>
+
+            <div class="lang-name">
+
+                JavaScript
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
-</div></body></html>
+<!-- ==========================================
+INTERNSHIP EXPERIENCE
+=========================================== -->
+
+<div class="section animate-up">
+
+    <div class="section-header">
+
+        <div class="icon-box">
+
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v16"></path>
+            </svg>
+
+        </div>
+
+        <h2 class="section-title">INTERNSHIP EXPERIENCE</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h2 style="margin-bottom:10px;">
+            Software Development & AI/ML Intern
+        </h2>
+
+        <p style="color:#2563EB;font-weight:600;">
+            IMDTA Infotech Pvt Ltd
+        </p>
+
+        <p style="margin-top:10px;color:#64748B;">
+            Duration : 16 January 2026 – 16 February 2026
+        </p>
+
+        <ul>
+
+            <li>Worked on AI/ML and Software Development tasks.</li>
+
+            <li>Developed AI Chatbot using Python APIs.</li>
+
+            <li>Built Real-Time Chat Application.</li>
+
+            <li>Integrated AI APIs into web applications.</li>
+
+            <li>Learned Machine Learning concepts under mentor guidance.</li>
+
+            <li>Worked with HTML, CSS, JavaScript and Python.</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+PROJECTS
+=========================================== -->
+
+<div class="section animate-up">
+
+    <div class="section-header">
+
+        <div class="icon-box">
+
+            <svg class="icon" viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2">
+
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+
+                <path d="M2 17l10 5 10-5"></path>
+
+                <path d="M2 12l10 5 10-5"></path>
+
+            </svg>
+
+        </div>
+
+        <h2 class="section-title">
+
+            PROJECTS
+
+        </h2>
+
+    </div>
+
+
+
+    <div class="card" style="margin-bottom:25px;">
+
+        <h2>🤖 AI Chatbot</h2>
+
+        <p style="margin-top:10px;color:#64748B;line-height:1.8;">
+
+            Developed an AI chatbot using Python and API Integration.
+            The chatbot answers user questions instantly and demonstrates
+            API handling, backend development, and AI integration.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="card" style="margin-bottom:25px;">
+
+        <h2>💬 Real-Time Chat Application</h2>
+
+        <p style="margin-top:10px;color:#64748B;line-height:1.8;">
+
+            Built a real-time chat application with authentication,
+            responsive UI, and instant messaging features.
+            Worked with frontend and backend technologies to create
+            a smooth chatting experience.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <h2>💡 ShareIdea</h2>
+
+        <p style="margin-top:10px;color:#64748B;line-height:1.8;">
+
+            Developed ShareIdea, a platform where users can upload,
+            explore, and share innovative project ideas.
+            Includes attractive UI, search functionality,
+            authentication, animations, and responsive design.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+CERTIFICATIONS
+=========================================== -->
+
+<div class="section animate-up">
+
+    <div class="section-header">
+
+        <div class="icon-box">
+
+            <svg class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2">
+
+                <circle cx="12" cy="8" r="6"></circle>
+
+                <path d="M15.5 13L17 22l-5-3-5 3 1.5-9"></path>
+
+            </svg>
+
+        </div>
+
+        <h2 class="section-title">
+
+            CERTIFICATIONS
+
+        </h2>
+
+    </div>
+
+
+
+    <div class="card" style="margin-bottom:20px;">
+
+        <h3>🏆 AI & Way Forward</h3>
+
+        <p style="margin-top:10px;color:#64748B;">
+
+            Certificate of Participation
+
+        </p>
+
+        <p style="margin-top:10px;color:#2563EB;">
+
+            March 12, 2025
+
+        </p>
+
+    </div>
+
+
+
+    <div class="card" style="margin-bottom:20px;">
+
+        <h3>🏆 Soft Skills & Employability Skills</h3>
+
+        <p style="margin-top:10px;color:#64748B;">
+
+            Certificate of Participation
+
+        </p>
+
+        <p style="margin-top:10px;color:#2563EB;">
+
+            December 04, 2025
+
+        </p>
+
+    </div>
+
+
+
+    <div class="card" style="margin-bottom:20px;">
+
+        <h3>🏆 Software Development & AI/ML Internship</h3>
+
+        <p style="margin-top:10px;color:#64748B;">
+
+            IMDTA Infotech Pvt Ltd
+
+        </p>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <h3>🏆 Workplace Ready : Life & Employability Training</h3>
+
+        <p style="margin-top:10px;color:#64748B;">
+
+            July 22, 2025
+
+        </p>
+
+    </div>
+
+</div>
+<!-- ==========================================
+INTERESTS
+=========================================== -->
+
+<div class="section animate-up">
+
+    <div class="section-header">
+
+        <div class="icon-box">
+
+            <svg class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+
+                <path d="M12 2L15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+
+            </svg>
+
+        </div>
+
+        <h2 class="section-title">
+
+            INTERESTS
+
+        </h2>
+
+    </div>
+
+
+    <div class="lang-grid">
+
+        <div class="lang-card" style="background:#EEF2FF;border-color:#6366F1;">
+            <div class="lang-icon" style="background:#6366F1;color:white;">🎭</div>
+            <div class="lang-name">Theater</div>
+        </div>
+
+        <div class="lang-card" style="background:#ECFDF5;border-color:#10B981;">
+            <div class="lang-icon" style="background:#10B981;color:white;">🌿</div>
+            <div class="lang-name">Environment</div>
+        </div>
+
+        <div class="lang-card" style="background:#FEF3C7;border-color:#F59E0B;">
+            <div class="lang-icon" style="background:#F59E0B;color:white;">🎨</div>
+            <div class="lang-name">Art</div>
+        </div>
+
+        <div class="lang-card" style="background:#DBEAFE;border-color:#3B82F6;">
+            <div class="lang-icon" style="background:#3B82F6;color:white;">🥾</div>
+            <div class="lang-name">Hiking</div>
+        </div>
+
+        <div class="lang-card" style="background:#FCE7F3;border-color:#EC4899;">
+            <div class="lang-icon" style="background:#EC4899;color:white;">✈️</div>
+            <div class="lang-name">Travel</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+LANGUAGES
+=========================================== -->
+
+<div class="section animate-up">
+
+    <div class="section-header">
+
+        <div class="icon-box">
+
+            <svg class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+
+                <path d="M5 8l6 6"/>
+                <path d="M4 14l6-6 2-3"/>
+                <path d="M2 5h12"/>
+                <path d="M7 2h1"/>
+
+            </svg>
+
+        </div>
+
+        <h2 class="section-title">
+
+            LANGUAGES
+
+        </h2>
+
+    </div>
+
+
+    <div class="lang-grid">
+
+        <div class="card">
+
+            <h2>Kannada</h2>
+
+            <p style="margin-top:10px;color:#64748B;">
+                Native
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>English</h2>
+
+            <p style="margin-top:10px;color:#64748B;">
+                Fluent
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+RESUME BUTTON
+=========================================== -->
+
+<div class="section animate-up" style="text-align:center;">
+
+    <a href="Kushal_Resume.pdf"
+        download
+        class="contact-btn"
+        style="display:inline-flex;font-size:18px;padding:15px 30px;">
+
+        📄 Download Resume
+
+    </a>
+
+</div>
+
+
+
+
+<!-- ==========================================
+FOOTER
+=========================================== -->
+
+<footer
+style="margin-top:70px;
+padding:40px;
+text-align:center;
+color:#64748B;
+border-top:1px solid #E2E8F0;">
+
+    <h2 style="margin-bottom:15px;">
+
+        Thanks for Visiting!
+
+    </h2>
+
+    <p>
+
+        Built with ❤️ by <strong>Kushal N</strong>
+
+    </p>
+
+    <p style="margin-top:10px;">
+
+        Software Developer • AI/ML Enthusiast • Cybersecurity Learner
+
+    </p>
+
+    <div style="margin-top:25px;">
+
+        <a href="mailto:nkushal231@gmail.com"
+            class="contact-btn"
+            style="display:inline-flex;margin:5px;">
+
+            Email
+
+        </a>
+
+        <a href="https://github.com/nkushalz1-design"
+            target="_blank"
+            class="contact-btn"
+            style="display:inline-flex;margin:5px;">
+
+            GitHub
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/kushal-n-7121351ba/"
+            target="_blank"
+            class="contact-btn"
+            style="display:inline-flex;margin:5px;">
+
+            LinkedIn
+
+        </a>
+
+    </div>
+
+    <p style="margin-top:30px;font-size:14px;">
+
+        © 2026 Kushal N. All Rights Reserved.
+
+    </p>
+
+</footer>
+
+</div>
+
+</body>
+</html>
